@@ -1,0 +1,798 @@
+{
+  "browse_page": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": null
+    },
+    "description": "Read a public HTTP or HTTPS page through a configured egress route. Render mode runs BrowserOxide; fetch mode uses its route-affine native HTTP client without JavaScript.",
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "default": "text",
+          "enum": [
+            "text",
+            "html",
+            "both"
+          ],
+          "type": "string"
+        },
+        "max_chars": {
+          "default": 60000,
+          "maximum": 400000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "default": "render",
+          "enum": [
+            "render",
+            "fetch"
+          ],
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "CSS selector whose text is returned in selected_text."
+        },
+        "url": {
+          "description": "Public http or https URL to read.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "type": "object"
+    },
+    "output": null
+  },
+  "get_job_detail": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": null
+    },
+    "description": "Get full details for one to five jobs using exact jobId values returned by search_jobs. Batch requests may return successful results alongside per-job failures.",
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "job_ids": {
+          "description": "One to five exact opaque jobId values returned by search_jobs. Do not invent or derive IDs.",
+          "examples": [
+            [
+              "j_0MlGCOumFtYa9kaJiy4KkA"
+            ],
+            [
+              "j_LBUyrKCqz9hy9iKpYFTzZQ"
+            ]
+          ],
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "job_ids"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "properties": {
+        "failedCount": {
+          "description": "Number of requested job details that failed",
+          "title": "Failedcount",
+          "type": "integer"
+        },
+        "failures": {
+          "description": "Per-job failures, in the same order as requested IDs",
+          "items": {
+            "properties": {
+              "jobId": {
+                "description": "Opaque job identifier whose detail fetch failed",
+                "title": "Jobid",
+                "type": "string"
+              },
+              "message": {
+                "description": "Public-safe explanation of the detail fetch failure",
+                "title": "Message",
+                "type": "string"
+              }
+            },
+            "required": [
+              "jobId",
+              "message"
+            ],
+            "title": "JobDetailFailure",
+            "type": "object"
+          },
+          "title": "Failures",
+          "type": "array"
+        },
+        "requestedCount": {
+          "description": "Number of job IDs requested",
+          "title": "Requestedcount",
+          "type": "integer"
+        },
+        "results": {
+          "description": "Successful job details, in the same order as requested IDs",
+          "items": {
+            "properties": {
+              "applyMode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "url",
+                      "email",
+                      "in_person",
+                      "job_bank",
+                      "mail",
+                      "fax",
+                      "unknown"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Structured application method",
+                "title": "Applymode"
+              },
+              "applyUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "External application URL if available",
+                "title": "Applyurl"
+              },
+              "applyVia": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Job aggregator that applyUrl points to (for example ZipRecruiter) when the posting only links to an aggregator listing rather than the employer's own application page",
+                "title": "Applyvia"
+              },
+              "closingDate": {
+                "anyOf": [
+                  {
+                    "format": "date",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Application closing date",
+                "title": "Closingdate"
+              },
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Plain-text job description if available",
+                "title": "Description"
+              },
+              "detailStatus": {
+                "default": "full",
+                "description": "Detail quality: full (the provider's job text), stale cached full detail, employer_page (job text read from the linked employer, ATS, or job-board posting page), search-listing fallback, or summary_only (the provider holds only a summary such as NOC, work arrangement, and how to apply, and the linked posting page could not be read; there are no duties or requirements).",
+                "enum": [
+                  "full",
+                  "stale_full",
+                  "employer_page",
+                  "listing_fallback",
+                  "summary_only"
+                ],
+                "title": "Detailstatus",
+                "type": "string"
+              },
+              "directApply": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether direct application is offered",
+                "title": "Directapply"
+              },
+              "employer": {
+                "description": "Employer name",
+                "title": "Employer",
+                "type": "string"
+              },
+              "employmentTerm": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Employment term such as Permanent or Temporary",
+                "title": "Employmentterm"
+              },
+              "employmentTypes": {
+                "description": "Canonical employment types; may contain more than one value",
+                "items": {
+                  "enum": [
+                    "FULL_TIME",
+                    "PART_TIME",
+                    "CONTRACTOR",
+                    "TEMPORARY",
+                    "INTERN",
+                    "VOLUNTEER",
+                    "PER_DIEM",
+                    "OTHER"
+                  ],
+                  "title": "EmploymentType",
+                  "type": "string"
+                },
+                "title": "Employmenttypes",
+                "type": "array"
+              },
+              "howToApply": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Provider application instructions",
+                "title": "Howtoapply"
+              },
+              "jobId": {
+                "description": "Opaque job identifier returned by search_jobs",
+                "title": "Jobid",
+                "type": "string"
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Job location",
+                "title": "Location"
+              },
+              "postedOnJobBank": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Whether posted directly on Job Bank",
+                "title": "Postedonjobbank"
+              },
+              "postingDate": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Date posted if available",
+                "title": "Postingdate"
+              },
+              "postingUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Canonical public posting page",
+                "title": "Postingurl"
+              },
+              "salary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Salary range if available",
+                "title": "Salary"
+              },
+              "sections": {
+                "description": "Structured plain-text detail sections",
+                "items": {
+                  "properties": {
+                    "content": {
+                      "description": "Plain-text section content",
+                      "title": "Content",
+                      "type": "string"
+                    },
+                    "heading": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "default": null,
+                      "description": "Section heading if available",
+                      "title": "Heading"
+                    }
+                  },
+                  "required": [
+                    "content"
+                  ],
+                  "title": "JobDetailSection",
+                  "type": "object"
+                },
+                "title": "Sections",
+                "type": "array"
+              },
+              "title": {
+                "description": "Job title",
+                "title": "Title",
+                "type": "string"
+              },
+              "vacancies": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Number of vacancies",
+                "title": "Vacancies"
+              },
+              "workArrangement": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "ONSITE",
+                      "HYBRID",
+                      "REMOTE"
+                    ],
+                    "title": "WorkArrangement",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "On-site, hybrid, or remote work arrangement"
+              },
+              "workHours": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Explicit work-hours value when available",
+                "title": "Workhours"
+              }
+            },
+            "required": [
+              "jobId",
+              "title",
+              "employer"
+            ],
+            "title": "JobDetailOutput",
+            "type": "object"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "totalResults": {
+          "description": "Number of job details returned successfully",
+          "title": "Totalresults",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "requestedCount",
+        "totalResults",
+        "failedCount",
+        "results"
+      ],
+      "title": "JobDetailsOutput",
+      "type": "object"
+    }
+  },
+  "search_jobs": {
+    "annotations": {
+      "destructiveHint": false,
+      "idempotentHint": null,
+      "openWorldHint": true,
+      "readOnlyHint": true,
+      "title": null
+    },
+    "description": "Search Canadian job listings by role, skill, or employer. Returns ordered results with opaque jobId values for get_job_detail.",
+    "input": {
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional Canadian geography: city, 'City, Province', province, postal code, or 'Canada'. This is a search area, not an exact-city filter; nearby municipalities may be returned. Omit for Canada-wide search.",
+          "examples": [
+            "Vancouver",
+            "Vancouver, BC",
+            "British Columbia",
+            "V5K 0A1",
+            "Canada"
+          ]
+        },
+        "max_results": {
+          "default": 20,
+          "description": "Maximum number of results to return (1-100). Use 5-20 for typical searches.",
+          "examples": [
+            5,
+            10,
+            20
+          ],
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "description": "Job title, role, skill, or employer keywords. Do not include geography; use location instead. Wrap an exact phrase in double quotes (\"data analyst\"). Inline operators are also accepted: `title:\"phrase\"` (same as title_only=true) and `sort:post` (same as sort=\"newest\").",
+          "examples": [
+            "research assistant",
+            "\"data analyst\"",
+            "title:\"research coordinator\" sort:post"
+          ],
+          "minLength": 1,
+          "type": "string"
+        },
+        "sort": {
+          "anyOf": [
+            {
+              "enum": [
+                "relevance",
+                "newest"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Result order: 'relevance' (default) or 'newest' (most recently posted first). Overrides an inline sort: operator.",
+          "examples": [
+            "relevance",
+            "newest"
+          ]
+        },
+        "title_only": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Match only job titles. Every returned title contains each quoted phrase contiguously and every other keyword. Overrides an inline title: operator. Default false (full-text search)."
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "type": "object"
+    },
+    "output": {
+      "properties": {
+        "capped": {
+          "default": false,
+          "description": "Whether any provider returned its requested maximum",
+          "title": "Capped",
+          "type": "boolean"
+        },
+        "providerFailures": {
+          "description": "Provider search failures",
+          "items": {
+            "properties": {
+              "provider": {
+                "description": "Provider name",
+                "title": "Provider",
+                "type": "string"
+              },
+              "reason": {
+                "description": "Public failure category",
+                "enum": [
+                  "timeout",
+                  "unavailable",
+                  "rate_limited",
+                  "error"
+                ],
+                "title": "Reason",
+                "type": "string"
+              }
+            },
+            "required": [
+              "provider",
+              "reason"
+            ],
+            "title": "ProviderFailure",
+            "type": "object"
+          },
+          "title": "Providerfailures",
+          "type": "array"
+        },
+        "results": {
+          "description": "Matching job listings with opaque job IDs",
+          "items": {
+            "properties": {
+              "applyUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "External application URL",
+                "title": "Applyurl"
+              },
+              "closingDate": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Application closing date in ISO format",
+                "title": "Closingdate"
+              },
+              "employer": {
+                "description": "Employer name",
+                "title": "Employer",
+                "type": "string"
+              },
+              "employmentTerm": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Employment term such as Permanent or Temporary",
+                "title": "Employmentterm"
+              },
+              "employmentTypes": {
+                "description": "Canonical employment types",
+                "items": {
+                  "enum": [
+                    "FULL_TIME",
+                    "PART_TIME",
+                    "CONTRACTOR",
+                    "TEMPORARY",
+                    "INTERN",
+                    "VOLUNTEER",
+                    "PER_DIEM",
+                    "OTHER"
+                  ],
+                  "title": "EmploymentType",
+                  "type": "string"
+                },
+                "title": "Employmenttypes",
+                "type": "array"
+              },
+              "jobId": {
+                "description": "Opaque job identifier; include this value in get_job_detail job_ids",
+                "title": "Jobid",
+                "type": "string"
+              },
+              "location": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Job location",
+                "title": "Location"
+              },
+              "postingDate": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Date posted",
+                "title": "Postingdate"
+              },
+              "postingUrl": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Canonical public posting page",
+                "title": "Postingurl"
+              },
+              "salary": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Salary range if available",
+                "title": "Salary"
+              },
+              "snippet": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Plain-text search result snippet from the provider.",
+                "title": "Snippet"
+              },
+              "title": {
+                "description": "Job title",
+                "title": "Title",
+                "type": "string"
+              },
+              "workArrangement": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "ONSITE",
+                      "HYBRID",
+                      "REMOTE"
+                    ],
+                    "title": "WorkArrangement",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "On-site, hybrid, or remote work arrangement"
+              },
+              "workHours": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "description": "Explicit work-hours value when available",
+                "title": "Workhours"
+              }
+            },
+            "required": [
+              "jobId",
+              "title",
+              "employer"
+            ],
+            "title": "JobResultItem",
+            "type": "object"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "totalResults": {
+          "description": "Number of results returned",
+          "title": "Totalresults",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "totalResults",
+        "results"
+      ],
+      "title": "SearchJobsOutput",
+      "type": "object"
+    }
+  }
+}

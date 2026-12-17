@@ -1,0 +1,27 @@
+extends: default
+
+rules:
+  # GitHub Actions uses "on:" as a trigger keyword, not a truthy value.
+  truthy:
+    check-keys: false
+    allowed-values: ["true", "false", "on"]
+
+  # YAML documents in GitHub Actions seldom start with ---.
+  document-start:
+    present: false
+
+  # Comment alignment is not critical for maintainability.
+  comments:
+    min-spaces-from-content: 1
+
+  # Long SHA hashes and inline mapping in GitHub Actions exceed 80 chars.
+  line-length:
+    max: 120
+    allow-non-breakable-words: true
+    allow-non-breakable-inline-mappings: true
+
+  # We use empty lines in workflow files for visual grouping.
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 0

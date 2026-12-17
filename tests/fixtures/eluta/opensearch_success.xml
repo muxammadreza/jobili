@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <channel>
+    <title>Eluta.ca search results</title>
+    <opensearch:totalResults>12</opensearch:totalResults>
+    <opensearch:startIndex>1</opensearch:startIndex>
+    <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+    <item>
+      <title>Software Developer</title>
+      <link>https://www.eluta.ca/spl/software-developer-a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6?imo=4</link>
+      <employer>Acme Inc.</employer>
+      <rating>3</rating>
+      <location>Toronto, ON</location>
+      <description>Build &lt;b&gt;cloud&lt;/b&gt; applications.</description>
+      <guid isPermaLink="false">a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6</guid>
+      <pubDate>Mon, 08 Jun 2026 10:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

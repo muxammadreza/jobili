@@ -1,0 +1,56 @@
+# VCS/editor
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+.agents/
+.impeccable/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.secrets/
+proxy.txt
+.data/egress/
+
+# Python environments and caches
+.venv/
+.pixi/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.pyright/
+
+# Build and coverage outputs
+dist/
+build/
+*.egg-info/
+coverage/
+.coverage
+htmlcov/
+
+# Rust/Cargo build outputs
+target/
+**/target/
+
+# Local project state
+.data/
+.fossil/
+.gpt/evidence/*.raw.txt
+
+.gpt
+
+# Local developer tools (installed by scripts/bootstrap-tools.sh)
+.tools/
+
+# Benchmark outputs
+.benchmarks/
+
+# Coverage outputs
+coverage.xml
+
+.omo
+graphify-out

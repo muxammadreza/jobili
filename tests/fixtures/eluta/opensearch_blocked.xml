@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:eluta="https://www.eluta.ca/opensearchextensions">
+  <channel>
+    <atom:link rel="search" type="application/opensearchdescription+xml" title="Eluta Job Search" />
+    <opensearch:Query role="request" searchTerms="https://www.eluta.ca" eluta:location="Victoria " />
+    <title>Eluta: Blocked</title>
+    <link>https://www.eluta.ca</link>
+    <description>Jobs in Canada directly from employer websites</description>
+    <lastBuildDate>Tue, 18 Aug 2026 19:59:17 GMT</lastBuildDate>
+    <generator>PyRSS2Gen-1.1.0</generator>
+    <docs>http://blogs.law.harvard.edu/tech/rss</docs>
+    <item>
+      <title>Blocked</title>
+      <link>https://www.eluta.ca/contact</link>
+      <employer></employer>
+      <rating></rating>
+      <location></location>
+      <description>Our system has detected an unusual volume or pattern of requests. If you are an organisation such as a career centre and would like an exemption to this policy, please &lt;a href="https://www.eluta.ca/contact"&gt;contact us&lt;/a&gt;. You can also consult our &lt;a href="https://www.eluta.ca/terms"&gt;terms of use&lt;/a&gt;.</description>
+      <guid isPermaLink="false">https://www.eluta.ca/contact</guid>
+      <pubDate>Tue, 18 Aug 2026 19:59:17 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

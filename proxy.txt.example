@@ -1,0 +1,8 @@
+# One complete proxy URL per line. Blank lines and comments are ignored.
+# Supported schemes: http, https, socks4, socks4a, socks5, socks5h.
+# Jobili canonicalizes socks5:// to socks5h:// so SOCKS5 DNS resolution is proxy-side.
+http://203.0.113.10:8080
+socks5h://198.51.100.20:1080
+# Authenticated form is allowed; keep the real proxy.txt private:
+# socks5h://username:password@example.invalid:1080
+# Paths, queries, and fragments are not allowed in proxy URLs.
